@@ -1,0 +1,27 @@
+{
+  "name": "@brianmcguire/openclaw-permission-drift",
+  "version": "0.1.0",
+  "description": "Review OpenClaw permission and plugin changes against an approved baseline.",
+  "author": "Brian McGuire",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist/index.js", "dist/snapshot.js", "dist/baseline.js", "dist/ui", "openclaw.plugin.json", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/control-ui.ts --bundle --format=esm --target=es2022 --outdir=dist/ui",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": ["openclaw", "security", "observability", "configuration", "dashboard"],
+  "engines": {"node": "^24.16.0 || >=26.1.0"},
+  "peerDependencies": {"openclaw": ">=2026.12.1"},
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "esbuild": "0.28.2",
+    "openclaw": "2026.12.1",
+    "typescript": "^5.9.0"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"],
+    "compat": {"pluginApi": ">=2026.12.1"},
+    "build": {"openclawVersion": "2026.12.1"}
+  }
+}

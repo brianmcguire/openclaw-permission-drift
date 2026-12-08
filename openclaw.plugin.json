@@ -1,0 +1,11 @@
+{
+  "id": "permission-drift",
+  "name": "Permission Drift",
+  "description": "Review OpenClaw permission and plugin changes against an approved baseline.",
+  "version": "0.1.0",
+  "categories": ["security"],
+  "activation": {"onStartup": true},
+  "configSchema": {"type": "object", "additionalProperties": false, "properties": {}},
+  "contracts": {"gatewayMethodDispatch": ["authenticated-request"]},
+  "controlUi": {"entry": "dist/ui/control-ui.js", "styles": ["dist/ui/control-ui.css"]}
+}
