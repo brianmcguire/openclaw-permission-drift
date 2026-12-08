@@ -1,22 +1,30 @@
 # Permission Drift for OpenClaw
 
-Permission Drift helps Gateway administrators see what changed since they last reviewed access. Save a baseline, check again after a configuration change or upgrade, and review the before-and-after values in one place. Intentional changes can become the next baseline once you have reviewed them.
+Permission Drift helps Gateway administrators see what changed since they last reviewed access. Comparing the same fields before and after an upgrade makes it easier to spot an unexpected tool grant, an approval policy change, or a newly enabled plugin.
 
 ## Install
 
 Use OpenClaw 2026.12.1 or later and Node 24.16+ below 25 or Node 26.1+. Install on the machine running the Gateway. The dashboard and baseline actions require `operator.admin`.
 
-To build and try a local package from source:
+On the Gateway host, install from ClawHub:
+
+```sh
+openclaw plugins install clawhub:@brianmcguire/openclaw-permission-drift --accept-capabilities
+```
+
+Open the Control UI served by that Gateway over HTTPS or localhost, then choose **Pages → Permission Drift**. On the OpenClaw desktop app, open the dashboard for the Gateway where you installed the plugin. If the page is missing, confirm the plugin is enabled in **Settings → Plugins** and check whether the Gateway has opted out of third-party plugin UI with `gateway.controlUi.experimental.customPlugins: false`. [OpenClaw plugin UI requirements](https://docs.openclaw.ai/plugins/feature-plugins#enable-custom-plugin-ui)
+
+### Build from source
 
 ```sh
 npm ci
 npm run build
 npm test
 npm pack
-openclaw plugins install ./brianmcguire-openclaw-permission-drift-0.1.0.tgz --force --accept-capabilities
+openclaw plugins install ./brianmcguire-openclaw-permission-drift-0.1.1.tgz --force --accept-capabilities
 ```
 
-The install command accepts the capabilities of the locally built archive. Review its source before installing. Open the Gateway's Control UI and choose **Pages → Permission Drift** from the sidebar. If the page is missing, check that the plugin is enabled and that **Custom plugin UI** is allowed in **Settings → Plugins → Advanced**. Reload the page after changing that setting.
+The local install command accepts the capabilities of the archive. Review the source before installing.
 
 ## First check
 
@@ -33,6 +41,10 @@ The install command accepts the capabilities of the locally built archive. Revie
 | Check channel access after onboarding | A channel's DM policy changes from pairing to allowlist, or its allowlist still has two entries but membership changed. | Verify the expected account or peer in OpenClaw's channel settings. The plugin shows counts and whether membership changed. |
 | Check an upgrade | An installed plugin's version changes or a bundled plugin appears. | Review the release notes and whether the plugin should be enabled. Bundled inventories can change during OpenClaw upgrades. |
 | Review an approval setting | A Gateway or agent's configured approval prompt changes from always to on-miss. | Confirm that the selected mode matches policy, then check any host-owned approvals separately. |
+
+### Example review after an upgrade
+
+You saved a baseline with the reporting agent's `alsoAllow` set to `read`. After an upgrade, **Check now → Changes** shows `read, exec` in the current column. Check the agent's tool and execution policies to see whether the new grant was intentional. Keep the existing baseline while you investigate. Once the settings match your intent, confirm a replacement baseline or run another check after reverting the edit.
 
 ## What it tracks
 
